@@ -1,0 +1,52 @@
+{
+  "siteName": "CreatorNova",
+  "tagline": "Free image, text, developer and design tools that work right in your browser",
+  "siteUrl": "https://www.example.com",
+  "logoUrl": "",
+  "logoHeight": 32,
+  "faviconUrl": "",
+  "theme": "ocean",
+  "primaryColor": "",
+  "colorMode": "light",
+  "showModeToggle": true,
+  "corners": "rounded",
+  "heroTitle": "The toolkit for creators and developers",
+  "heroSubtitle": "Edit images, remove backgrounds, format code, write meta tags, make QR codes and record audio. Free and private: everything runs on your own device.",
+  "featuredTools": [],
+  "disabledTools": [],
+  "contactEmail": "hello@example.com",
+  "companyName": "",
+  "governingLaw": "",
+  "social": {
+    "facebook": "",
+    "x": "",
+    "instagram": "",
+    "linkedin": "",
+    "youtube": ""
+  },
+  "footerText": "",
+  "ads": {
+    "enabled": false,
+    "adsenseClient": "",
+    "slots": {
+      "header": "",
+      "toolTop": "",
+      "toolBottom": "",
+      "sidebar": "",
+      "home": "",
+      "footer": ""
+    },
+    "customHtml": {
+      "header": "",
+      "toolTop": "",
+      "toolBottom": "",
+      "sidebar": "",
+      "home": "",
+      "footer": ""
+    }
+  },
+  "googleAnalyticsId": "",
+  "cookieNotice": true,
+  "customHeadHtml": "",
+  "customBodyHtml": ""
+}
