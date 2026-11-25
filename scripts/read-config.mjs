@@ -32,8 +32,8 @@ if (process.env.SITE_URL && /^https?:\/\//.test(process.env.SITE_URL)) {
 if (process.env.DEMO_BUY_URL && /^https:\/\//.test(process.env.DEMO_BUY_URL)) {
   config.demoBuy = {
     url: process.env.DEMO_BUY_URL,
-    text: process.env.DEMO_BUY_TEXT || "This is a live demo of a website script you can buy.",
-    button: process.env.DEMO_BUY_BUTTON || "Get the script",
+    text: process.env.DEMO_BUY_TEXT || `This is a live demo of ${config.siteName}, a website script. Launch your own copy.`,
+    button: process.env.DEMO_BUY_BUTTON || `Get ${config.siteName}`,
   };
 }
 writeFileSync(join(root, "lib", "site", "build-config.json"), JSON.stringify(config, null, 2) + "\n");
