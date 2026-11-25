@@ -27,5 +27,14 @@ if (!config || typeof config !== "object") {
 if (process.env.SITE_URL && /^https?:\/\//.test(process.env.SITE_URL)) {
   config.siteUrl = process.env.SITE_URL.replace(/\/+$/, "");
 }
+// Optional, for the public demo only: DEMO_BUY_URL shows a small "buy this
+// script" bar at the top of every page. Buyer builds never set it.
+if (process.env.DEMO_BUY_URL && /^https:\/\//.test(process.env.DEMO_BUY_URL)) {
+  config.demoBuy = {
+    url: process.env.DEMO_BUY_URL,
+    text: process.env.DEMO_BUY_TEXT || "This is a live demo of a website script you can buy.",
+    button: process.env.DEMO_BUY_BUTTON || "Get the script",
+  };
+}
 writeFileSync(join(root, "lib", "site", "build-config.json"), JSON.stringify(config, null, 2) + "\n");
 console.log(`[config] building "${config.siteName}" for ${config.siteUrl}`);

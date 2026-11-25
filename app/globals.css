@@ -360,3 +360,8 @@
   }
   .setupInput:focus { border-color: var(--brand); outline: 2px solid var(--brand-soft); }
 }
+
+/* Demo-only sales bar (shown only when DEMO_BUY_URL is set at build time) */
+.demoBar { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.5rem 1rem; padding:.55rem 1rem; background:#0f172a; color:#f8fafc; font-size:.9rem; text-align:center; }
+.demoBar a { background:#22c55e; color:#052e16; font-weight:700; padding:.3rem .9rem; border-radius:999px; text-decoration:none; white-space:nowrap; }
+.demoBar a:hover { background:#4ade80; }

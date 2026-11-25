@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { AdSlot } from "@/components/site/AdSlot";
+import { DemoBar } from "@/components/site/DemoBar";
 import { SiteConfigProvider } from "@/components/site/SiteConfigProvider";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
@@ -61,6 +62,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <a href="#main" className="skipLink">
             Skip to content
           </a>
+          <DemoBar />
           <SiteHeader />
           <AdSlot place="header" className="container" />
           <main id="main">{children}</main>
