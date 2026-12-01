@@ -8,6 +8,7 @@ browser. A static website: no server, no database, no file uploads.
 - **Buyer documentation:** `documentation/index.html`
 - **Settings:** `public/config.js`, or the no-code page at `/setup/`
 - **Tool texts and categories:** `lib/site/catalog.ts`
+- **AI coding assistants:** `CLAUDE.md` and `.cursorrules`
 
 ## Commands
 

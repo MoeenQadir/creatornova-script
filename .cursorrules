@@ -1,0 +1,31 @@
+# CreatorNova rules for Cursor and other AI assistants
+# Full guide: CLAUDE.md
+
+Project: static website with 117 browser-only image, text, developer, SEO, design, generator and media tools (categories: image, text, dev, seo, design, make, media).
+Stack: Next.js 16 App Router with static export (output "export", trailingSlash), React 19, TypeScript strict, Tailwind CSS 4, Vitest.
+
+Commands: npm run dev | npm run typecheck | npm test | npm run build (static site in ./out) | npm run package (release zip).
+After every change run typecheck and tests; run build before finishing.
+
+Key files:
+- public/config.js: all site settings (name, logo, theme, colours, home text, featured/hidden tools, contact, social, ads, analytics). Keep its keys, comments and plain-JS format.
+- lib/site/config.ts: setting types, defaults and validation.
+- lib/site/catalog.ts: categories and tools (slug, name, icon, title, summary, description <= 170 chars, exactly 3 steps, notes).
+- components/tools/workspaceLoaders.tsx: slug -> dynamically imported workspace component.
+- components/tools/generators/, developer/, text/, calculators/: one "use client" component per tool.
+- components/tools/shared/: FileUpload, LocalRunner, TextTransform, Fields, Workbench helpers, canvas.downloadBlob.
+- lib/tools/*.logic.ts: pure, testable tool logic.
+- scripts/copy-wasm.mjs: copies WebAssembly files into public/wasm/ (generated, git-ignored, never edit by hand).
+- public/workers/bg-remove.js: Background Remover worker.
+- app/globals.css, styles/tools.css: theme and dark-mode CSS variables.
+- documentation/index.html: buyer guide.
+
+Adding a tool: logic in lib/tools + test -> workspace component -> register in workspaceLoaders.tsx -> catalog entry with the same slug -> update the count in tests/site.test.ts. New .wasm files go in scripts/copy-wasm.mjs.
+Hiding a tool for one site: add its slug to disabledTools in public/config.js.
+
+Never:
+- add a backend, API route, server action, or anything that uploads visitor files;
+- hard-code colours such as bg-white instead of theme tokens (5 themes + dark mode must keep working);
+- import heavy libraries (codecs, OCR, AI models) in shared layout code (use dynamic imports inside a tool);
+- add GPL code, or libraries without a permissive licence (MIT, Apache-2.0, BSD, ISC), or forget THIRD-PARTY-NOTICES.md;
+- load ads, personalised ads or analytics before the visitor's consent.
